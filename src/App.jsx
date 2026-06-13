@@ -1,121 +1,75 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom'
+import { Menu, X, BookOpen, Activity, Zap, GitMerge, Heart } from 'lucide-react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+// Placeholder components
+import Introduction from './pages/Introduction'
+import Simplex from './pages/Simplex'
+import MaxFlow from './pages/MaxFlow'
+import BipartiteMatching from './pages/BipartiteMatching'
+import StableMarriage from './pages/StableMarriage'
+
+function Sidebar({ isOpen, toggleSidebar }) {
+  const navItems = [
+    { path: '/', label: 'Giới thiệu', icon: <BookOpen size={20} /> },
+    { path: '/simplex', label: 'Phương pháp Đơn hình', icon: <Activity size={20} /> },
+    { path: '/max-flow', label: 'Luồng Cực Đại', icon: <Zap size={20} /> },
+    { path: '/bipartite', label: 'Ghép Cặp Hai Phía', icon: <GitMerge size={20} /> },
+    { path: '/stable-marriage', label: 'Hôn nhân Ổn định', icon: <Heart size={20} /> },
+  ]
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+        <div className="sidebar-header">
+          <h1 className="sidebar-title">
+            <span style={{ fontSize: '1.5rem' }}>Iterative</span>
+          </h1>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <nav className="sidebar-nav">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              onClick={() => {
+                if (window.innerWidth <= 768) toggleSidebar();
+              }}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+      
+      <button className="mobile-menu-btn" onClick={toggleSidebar}>
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
     </>
+  )
+}
+
+function App() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  return (
+    <Router>
+      <div className="app-container">
+        <Sidebar isOpen={isSidebarOpen} toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
+        
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Introduction />} />
+            <Route path="/simplex" element={<Simplex />} />
+            <Route path="/max-flow" element={<MaxFlow />} />
+            <Route path="/bipartite" element={<BipartiteMatching />} />
+            <Route path="/stable-marriage" element={<StableMarriage />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   )
 }
 
